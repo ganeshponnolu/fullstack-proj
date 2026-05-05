@@ -1,0 +1,22 @@
+[
+  {
+    "id": "evt_1",
+    "name": "Annual Tech Symposium",
+    "department": "Computer Science",
+    "date": "2026-10-15T10:00",
+    "venue": "Main Auditorium",
+    "price": 25,
+    "totalTickets": 100,
+    "availableTickets": 99
+  },
+  {
+    "id": "evt_1777978993985",
+    "name": "IPL Match Screening",
+    "department": "ALL Departments",
+    "date": "2026-05-05T19:30",
+    "venue": "ck naidu ground",
+    "price": 2000,
+    "totalTickets": 3000,
+    "availableTickets": 2996
+  }
+]

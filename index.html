@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexGen Tech Symposium - Ticket Booking</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <!-- ============================== -->
+    <!-- AUTHENTICATION VIEW            -->
+    <!-- ============================== -->
+    <div id="auth-view" class="view-section active">
+      <div class="auth-container card">
+        <h2 class="auth-title">Welcome to NexGen</h2>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login">Login</button>
+          <button class="auth-tab" id="tab-signup">Sign Up</button>
+        </div>
+
+        <form id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <p class="auth-error" id="login-error"></p>
+        </form>
+
+        <form id="signup-form" class="auth-form">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+          <p class="auth-error" id="signup-error"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- MAIN APP (Protected)           -->
+    <!-- ============================== -->
+    <div id="app" class="view-section" style="display: none;">
+      <!-- Navigation Bar -->
+      <nav class="navbar">
+        <div class="logo">NexGen</div>
+        <div class="nav-links">
+          <button class="nav-btn active" id="nav-user">User Portal</button>
+          <button class="nav-btn" id="nav-admin">Admin Dashboard</button>
+          <span class="user-greeting" id="user-greeting"></span>
+          <button class="nav-btn btn-danger" id="nav-logout">Logout</button>
+        </div>
+      </nav>
+
+      <main class="container">
+        
+        <!-- ============================== -->
+        <!-- USER VIEW                      -->
+        <!-- ============================== -->
+        <div id="user-view" class="view-section active">
+          <header class="app-header">
+            <h1>Browse Events</h1>
+            <p>Select an event below to book your tickets.</p>
+          </header>
+
+          <div class="user-content-grid">
+            <!-- Left Column: Event List -->
+            <div class="events-list-container">
+              <h2>Available Events</h2>
+              <div id="user-events-list" class="events-grid">
+                <!-- Events will be rendered here dynamically -->
+              </div>
+            </div>
+
+            <!-- Right Column: Booking History -->
+            <div class="booking-history-container card">
+              <h2>My Booking History</h2>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Event</th>
+                      <th>Tickets</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-bookings-table">
+                    <!-- Bookings will be rendered here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================== -->
+        <!-- ADMIN VIEW                     -->
+        <!-- ============================== -->
+        <div id="admin-view" class="view-section">
+          <header class="app-header">
+            <h1>Admin Dashboard</h1>
+            <p>Manage events and view all user bookings.</p>
+          </header>
+
+          <div class="admin-grid">
+            <!-- Create Event Form -->
+            <section class="card create-event-section">
+              <h2>Create New Event</h2>
+              <form id="create-event-form" novalidate>
+                <div class="form-group">
+                  <label for="event-name">Event Name <span class="required">*</span></label>
+                  <input type="text" id="event-name" required />
+                  <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                  <label for="event-dept">Department <span class="required">*</span></label>
+                  <input type="text" id="event-dept" required />
+                  <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                  <label for="event-date">Date & Time <span class="required">*</span></label>
+                  <input type="datetime-local" id="event-date" required />
+                  <span class="error-message"></span>
+                </div>
+                <div class="form-group">
+                  <label for="event-venue">Venue <span class="required">*</span></label>
+                  <input type="text" id="event-venue" required />
+                  <span class="error-message"></span>
+                </div>
+                <div class="form-row">
+                  <div class="form-group half">
+                    <label for="event-price">Ticket Price (₹) <span class="required">*</span></label>
+                    <input type="number" id="event-price" min="0" step="0.01" required />
+                    <span class="error-message"></span>
+                  </div>
+                  <div class="form-group half">
+                    <label for="event-tickets">Total Tickets <span class="required">*</span></label>
+                    <input type="number" id="event-tickets" min="1" required />
+                    <span class="error-message"></span>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Event</button>
+              </form>
+            </section>
+
+            <!-- All Bookings Table -->
+            <section class="card all-bookings-section">
+              <h2>All User Bookings</h2>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Event</th>
+                      <th>Qty</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-bookings-table">
+                    <!-- Bookings will be rendered here -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Booking Modal (For User View) -->
+      <div class="modal-overlay" id="booking-modal">
+        <div class="modal-content">
+          <h2 id="modal-event-title">Book Tickets</h2>
+          <p id="modal-event-price" class="modal-subtitle">Price: ₹0.00 | Available: 0</p>
+          <form id="booking-form" novalidate>
+            <input type="hidden" id="book-event-id" />
+            <div class="form-group">
+              <label for="name">Full Name <span class="required">*</span></label>
+              <input type="text" id="name" placeholder="John Doe" required />
+              <span class="error-message" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+              <span class="error-message" id="email-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="tickets">Number of Tickets <span class="required">*</span></label>
+              <input type="number" id="tickets" min="1" value="1" required />
+              <span class="error-message" id="tickets-error"></span>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="cancel-booking-btn">Cancel</button>
+              <button type="submit" class="btn btn-primary">Confirm Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Chatbot Widget -->
+      <div id="chat-widget" class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle">
+          💬
+        </button>
+        <div id="chat-window" class="chat-window">
+          <div class="chat-header">
+            <h4>Virtual Assistant</h4>
+            <div class="chat-header-actions">
+              <button id="chat-clear" class="chat-btn" title="Clear Chat">🗑️</button>
+              <button id="chat-close" class="chat-btn" title="Close">✖</button>
+            </div>
+          </div>
+          <div id="chat-messages" class="chat-messages">
+            <!-- Messages will appear here -->
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask me something..." autocomplete="off" />
+            <button id="chat-send" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <script type="module" src="/main.js?v=2.0"></script>
+  </body>
+</html>
